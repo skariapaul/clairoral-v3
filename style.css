@@ -1,0 +1,1765 @@
+
+/* ---------------------------------------------------------------------------
+   Minimal reset.
+
+   The design was authored against Tailwind's preflight, which we no longer
+   ship. Only the resets the layout actually depends on are reproduced here -€
+   margin collapse on headings/paragraphs, inherited typography on form
+   controls, and block-level replaced elements.
+   --------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, p, figure, blockquote, ol, ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol { list-style: none; }
+
+img, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+a { color: inherit; }
+
+/* Brand type stacks. Defined in Tailwind's theme layer originally. */
+:root {
+  --app-font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --app-font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --app-font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Visible focus. The original build removed outlines without replacing them. */
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+
+/* === Clair design system ================================================ */
+:root{--ink:#26474b;--violet:#0b6e7a;--violet-deep:#0a5560;--paper:#e8f3f6;--lavender:#d2e7ea;--coral:#a6dcc0;--lime:#d6e68d;--sky:#a9d9db}*{box-sizing:border-box}.clair-site{background:var(--paper);color:var(--ink);overflow:hidden}.section-shell{width:min(1220px,100% - 96px);margin:0 auto}.announcement{background:var(--ink);color:#eaf4f6;height:35px;font:500 10px var(--app-font-mono);letter-spacing:.04em;justify-content:center;align-items:center;gap:9px;display:flex}.announcement a{color:var(--coral);align-items:center;gap:3px;margin-left:9px;text-decoration:none;display:inline-flex}.announcement-dot{background:var(--coral);border-radius:50%;width:6px;height:6px}.site-header{z-index:20;height:83px;transition:background .3s,box-shadow .3s;position:sticky;top:0}.site-header-scrolled{-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);background:#e8f3f6e3;box-shadow:0 1px #26474b1a}.header-inner{justify-content:space-between;align-items:center;width:min(1360px,100% - 96px);height:100%;margin:0 auto;display:flex}.brand-mark{color:var(--violet);align-items:center;gap:7px;text-decoration:none;display:inline-flex;position:relative}.brand-mark img{object-fit:contain;width:137px;height:auto;display:block}.brand-orbit{border:2px solid;border-radius:50%;width:16px;height:16px;display:inline-block;position:relative;transform:rotate(-34deg)}.brand-orbit:after{content:"";background:currentColor;border-radius:50%;width:5px;height:5px;position:absolute;top:3px;left:2px}.brand-mark-light{color:var(--coral)}.main-nav{gap:35px;margin-left:auto;margin-right:56px;display:flex}.main-nav button,.footer-nav button{color:inherit;cursor:pointer;background:0 0;border:0;padding:7px 0;font-size:12px;font-weight:700}.main-nav button:hover,.footer-nav button:hover{color:var(--violet)}.header-cta,.button{cursor:pointer;letter-spacing:.01em;border:0;justify-content:center;align-items:center;gap:10px;font-size:11px;font-weight:800;transition:transform .2s,background .2s,color .2s;display:inline-flex}.header-cta{background:var(--violet);color:var(--paper);padding:14px 19px}.header-cta:hover,.button:hover{transform:translateY(-2px)}.menu-toggle{color:var(--ink);background:0 0;border:0;display:none}.hero{grid-template-columns:48% 52%;min-height:690px;padding-top:96px;display:grid;position:relative}.eyebrow{font:500 10px var(--app-font-mono);color:var(--violet);text-transform:uppercase;letter-spacing:.13em;margin:0 0 25px}.hero-title,h2{font:800 clamp(55px,7vw,98px)/.91 var(--app-font-sans);letter-spacing:-.09em;margin:0}h2{font-size:clamp(48px,6.7vw,82px)}h1 em,h2 em,.enquiry-modal h2 em{font:500 1.03em/.95 var(--app-font-serif);letter-spacing:-.075em}.hero-text{color:#597377;max-width:365px;margin:34px 0;font-size:14px;line-height:1.65}.hero-actions{align-items:center;gap:26px;display:flex}.button-primary{background:var(--violet);color:var(--paper);padding:17px 20px}.button-primary:hover{background:var(--violet-deep)}.button-dark{background:var(--ink);color:var(--paper);padding:15px 19px}.text-link{cursor:pointer;color:var(--ink);background:0 0;border:0;border-bottom:1px solid #9eb8bc;align-items:center;gap:7px;padding:0 0 5px;font-size:11px;font-weight:800;text-decoration:none;display:inline-flex}.text-link:hover{color:var(--violet);border-color:var(--violet)}.hero-art{background:var(--lavender);height:480px;margin-top:-25px;position:relative;overflow:hidden}.hero-sun{background:#bfd9dc;border-radius:50%;width:360px;height:360px;position:absolute;top:55px;right:12%}.hero-grid{opacity:.23;background-image:linear-gradient(#0b6e7a2e 1px,#0000 1px),linear-gradient(90deg,#0b6e7a2e 1px,#0000 1px);background-size:29px 29px;position:absolute;inset:0}.hero-orbit{border:1px solid #0b6e7a59;border-radius:50%;width:575px;height:190px;position:absolute;top:145px;right:-70px;transform:rotate(-21deg)}.orbit-two{width:490px;height:150px;top:170px;right:-28px;transform:rotate(28deg)}.product-visual{justify-content:center;align-items:center;height:215px;display:flex;position:relative;overflow:hidden}.product-visual-large{width:410px;height:440px;position:absolute;top:14px;right:112px;overflow:visible}.visual-shadow{filter:blur(7px);background:#26474b29;border-radius:50%;width:170px;height:23px;position:absolute;bottom:19px}.product-visual-large .visual-shadow{width:220px;bottom:28px}.pack-tube{background:#9dd1d8;border-radius:9px 9px 4px 4px;width:118px;height:235px;position:relative;transform:rotate(7deg);box-shadow:-11px 14px #255a6117}.product-visual-large .pack-tube{border-radius:12px 12px 5px 5px;width:150px;height:315px}.pack-tube:before{content:"";border:1px solid #ffffff6e;border-radius:6px;position:absolute;inset:8px 8px 42px}.pack-cap{background:#529ba5;border-radius:1px 1px 5px 5px;height:17px;position:absolute;bottom:-14px;left:0;right:0}.product-visual-large .pack-cap{height:23px;bottom:-19px}.pack-label{text-align:center;color:#36585d;flex-direction:column;display:flex;position:absolute;inset:53% 8px auto;transform:translateY(-50%)}.pack-label small{font:800 8px var(--app-font-sans);letter-spacing:.13em}.pack-label strong{font:800 25px var(--app-font-sans);letter-spacing:-.1em}.pack-label i{font:normal 8px var(--app-font-mono);margin-top:14px}.product-visual-large .pack-label strong{font-size:34px}.official-product-image{z-index:1;object-fit:contain;object-position:center;filter:drop-shadow(0 18px 14px #26474b29);width:84%;height:92%;transition:transform .35s;display:block;position:relative}.product-card:hover .official-product-image{transform:scale(1.04)translateY(-3px)}.product-visual-large .official-product-image{width:94%;height:100%}.visual-coral .pack-tube{background:var(--coral)}.visual-coral .pack-cap{background:#7fb99a}.visual-sky .pack-tube{background:var(--sky)}.visual-sky .pack-cap{background:#69aeb6}.visual-lilac .pack-tube{background:#a5d6dc}.visual-lime .pack-tube{background:var(--lime)}.visual-lime .pack-cap{background:#a9bd61}.visual-ink .product-visual{background:var(--ink)}.pack-brush{width:90px;height:210px;position:relative;transform:rotate(13deg)}.brush-head{border:3px solid var(--ink);background:#b3d8d4;border-radius:17px 17px 11px 11px;gap:3px;width:34px;height:57px;padding:7px;display:flex;position:absolute;top:0;left:27px}.brush-head span{background:var(--violet);border-radius:2px;width:3px;height:19px}.brush-neck{background:var(--ink);width:11px;height:46px;position:absolute;top:52px;left:39px}.brush-handle{border:3px solid var(--ink);width:40px;height:122px;color:var(--paper);background:#4fb4c1;border-radius:18px 18px 14px 14px;flex-direction:column;justify-content:end;align-items:center;padding-bottom:14px;display:flex;position:absolute;top:90px;left:24px}.brush-handle b{letter-spacing:-.07em;font-size:10px}.brush-handle i{font:normal 6px var(--app-font-mono);margin-top:14px}.visual-ink .pack-brush{transform:rotate(13deg)scale(1.05)}.visual-ink{background:#d0dddf}.pack-floss{width:125px;height:135px;position:relative}.floss-disc{background:#e7d875;border:3px solid #a99c46;border-radius:50%;flex-direction:column;justify-content:center;align-items:center;width:116px;height:116px;font-size:13px;font-weight:800;display:flex;position:absolute;box-shadow:inset 0 0 0 17px #f3e9a3}.floss-disc i{font:normal 7px var(--app-font-mono);margin-top:9px}.floss-line{background:var(--violet);width:3px;height:86px;position:absolute;top:21px;right:-3px;transform:rotate(26deg)}.pack-wash{width:110px;height:190px;position:relative}.wash-body{color:#32564e;background:#aed5c9;border:3px solid #4c776e;border-radius:28px 28px 20px 20px;flex-direction:column;justify-content:center;align-items:center;width:90px;height:154px;font-size:14px;font-weight:800;display:flex;position:absolute;bottom:0}.wash-body i{font:normal 7px var(--app-font-mono);margin-top:14px}.wash-cap{border:3px solid #4c776e;border-bottom:0;border-radius:10px 10px 0 0;width:30px;height:27px;position:absolute;top:3px;left:35px}.wash-nozzle{border:3px solid #4c776e;border-left:0;border-radius:0 10px 10px 0;width:55px;height:10px;position:absolute;top:11px;left:65px;transform:rotate(-23deg)}.visual-code{font:9px var(--app-font-mono);color:#26474b99;position:absolute;top:20px;left:24px}.hero-sticker{z-index:3;background:var(--coral);text-align:center;border-radius:50%;place-content:center;width:74px;height:74px;font-size:22px;font-weight:800;line-height:.9;display:grid;position:absolute;top:30px;right:31px;transform:rotate(9deg)}.hero-sticker span{font:8px var(--app-font-mono);letter-spacing:.06em}.hero-mini-card{z-index:3;background:var(--paper);width:151px;color:var(--ink);grid-template-columns:1fr auto;padding:16px;display:grid;position:absolute;bottom:29px;left:29px}.hero-mini-card span{font:8px var(--app-font-mono);color:var(--violet);grid-column:1/-1;margin-bottom:10px}.hero-mini-card strong{font-size:15px;line-height:1.05}.hero-mini-card svg{align-self:end}.hero-bottom{font:9px var(--app-font-mono);text-transform:uppercase;letter-spacing:.1em;color:#667a7d;grid-column:1/-1;align-items:center;gap:17px;margin-top:21px;display:flex}.hero-rule{background:#bdd0d2;flex:1;height:1px}.marquee-band{background:var(--violet);color:var(--paper);align-items:center;height:70px;display:flex;overflow:hidden}.marquee-track{white-space:nowrap;letter-spacing:-.05em;align-items:center;gap:34px;font-size:21px;animation:28s linear infinite marquee;display:flex}.marquee-track b{color:var(--coral);font-size:27px}@keyframes marquee{to{transform:translate(-25%)}}.intro{grid-template-columns:15% 50% 35%;min-height:545px;padding-top:125px;display:grid;position:relative}.section-index{font:10px var(--app-font-mono);color:var(--violet)}.section-index span{color:#b2c3c5;margin:0 5px}.intro-heading h2{font-size:clamp(50px,6.6vw,82px)}.intro-copy{color:#647779;align-self:end;max-width:290px;padding-bottom:75px;font-size:13px;line-height:1.7}.intro-copy p{margin:0 0 18px}.intro-copy .text-link{margin-top:20px}.range-section{background:var(--lavender);padding:112px 0 85px}.range-header{justify-content:space-between;align-items:end;margin-bottom:56px;display:flex}.range-header h2{font-size:clamp(55px,6.6vw,80px)}.range-note{color:#5f7477;align-items:start;gap:17px;width:280px;font-size:12px;line-height:1.6;display:flex}.range-note span{font:10px var(--app-font-mono);color:var(--violet)}.range-note p{margin:0}.category-row{border-top:1px solid #b4ced1;border-bottom:1px solid #b4ced1;margin-bottom:38px;display:flex;overflow-x:auto}.category-row button{white-space:nowrap;color:#6b7e80;text-align:left;cursor:pointer;background:0 0;border:0;flex:1;padding:16px 18px 16px 0;font-size:11px;font-weight:700;position:relative}.category-row button+button{border-left:1px solid #b4ced1;padding-left:18px}.category-row button span{font:9px var(--app-font-mono);color:#91a4a6;margin-left:8px}.category-row button:after{content:"";background:0 0;height:3px;position:absolute;bottom:-1px;left:0;right:18px}.category-row button.category-active{color:var(--violet)}.category-row button.category-active:after{background:var(--violet)}.product-grid{grid-template-columns:repeat(4,1fr);gap:12px;display:grid}.product-card{background:var(--paper);min-width:0;transition:transform .25s,box-shadow .25s}.product-card:hover{transform:translateY(-5px);box-shadow:0 16px 30px #0a55601a}.product-card-top{font:9px var(--app-font-mono);color:#677a7d;z-index:2;justify-content:space-between;padding:17px 17px 0;display:flex;position:relative}.product-badge{color:var(--violet);text-transform:uppercase;font-size:8px}.product-card .product-visual{height:290px}.product-card-tall{grid-row:span 1}.product-card-info{border-top:1px solid #cbd7d9;justify-content:space-between;align-items:center;padding:16px 16px 18px;display:flex}.product-card-info h3{letter-spacing:-.05em;margin:0 0 3px;font-size:15px}.product-card-info p{color:#74888b;margin:0;font-size:10px}.round-arrow{width:31px;height:31px;color:var(--violet);cursor:pointer;background:0 0;border:1px solid #b8c8ca;border-radius:50%;place-items:center;transition:all .2s;display:grid}.round-arrow:hover{background:var(--violet);color:var(--paper)}.range-footer{color:#74878a;font:9px var(--app-font-mono);justify-content:space-between;align-items:center;padding-top:24px;display:flex}.range-footer .text-link{color:var(--violet)}.technology{grid-template-columns:48% 52%;align-items:center;min-height:720px;padding:120px 0;display:grid}.tech-visual{background:#d9e6d7;place-items:center;height:450px;display:grid;position:relative;overflow:hidden}.tech-visual:before{content:"";border:1px solid #0a55602b;border-radius:50%;width:390px;height:390px;position:absolute}.tech-disc{background:var(--violet);border-radius:50%;place-items:center;width:255px;height:255px;display:grid;position:relative;box-shadow:0 15px #0a556021}.tech-ring{border:1px solid #ffffff59;border-radius:50%;position:absolute}.ring-a{inset:24px}.ring-b{inset:54px}.tech-core{width:112px;height:112px;color:var(--paper);text-align:center;border:1px solid #ffffff80;border-radius:50%;place-items:center;display:grid}.tech-core span{font:7px var(--app-font-mono);letter-spacing:.1em;line-height:1.25}.tech-label{font:9px var(--app-font-mono);letter-spacing:.13em;color:var(--violet);position:absolute}.label-top{top:29px;left:30px}.label-bottom{text-align:right;bottom:29px;right:30px}.tech-content{padding:0 7% 0 15%}.tech-content h2{font-size:clamp(48px,5.5vw,69px)}.tech-lede{color:#647779;max-width:390px;margin:31px 0 37px;font-size:14px;line-height:1.7}.tech-points{border-top:1px solid #c5d0d2;max-width:430px;margin-bottom:28px}.tech-points>div{border-bottom:1px solid #c5d0d2;gap:20px;padding:21px 0;display:flex}.point-number{color:var(--violet);font:9px var(--app-font-mono)}.tech-points h3{margin:0 0 5px;font-size:14px}.tech-points p{color:#748688;margin:0;font-size:11px;line-height:1.5}.partner-section{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}.partner-section:before{content:"";border:1px solid #cce3e621;border-radius:50%;width:690px;height:690px;position:absolute;top:-260px;right:-180px;box-shadow:0 0 0 60px #cce3e60a,0 0 0 120px #cce3e608}.partner-inner{grid-template-columns:18% 49% 33%;align-items:center;min-height:610px;display:grid;position:relative}.partner-stamp{width:80px;height:80px;color:var(--coral);font:8px var(--app-font-mono);text-align:center;border:1px solid #eaf4f666;border-radius:50%;place-content:center;align-self:start;justify-items:center;margin-top:70px;line-height:1.3;display:grid;transform:rotate(-14deg)}.partner-stamp strong{font-size:11px}.partner-copy{padding:35px 0}.partner-copy .eyebrow{color:var(--coral)}.partner-copy h2{font-size:clamp(50px,6vw,76px)}.partner-copy>p:not(.eyebrow){color:#acbdbf;max-width:360px;margin:32px 0;font-size:13px;line-height:1.7}.button-light{background:var(--coral);color:var(--ink);padding:17px 20px}.button-light:hover{background:#bce8d2}.partner-list{border-left:1px solid #eaf4f640;gap:36px;padding-left:46px;display:grid}.partner-list>div{color:var(--coral);gap:15px;display:flex}.partner-list span{color:var(--paper);font-size:13px;line-height:1.2}.partner-list small{color:#9bacae;font:9px var(--app-font-mono)}.partner-list svg{margin-top:1px}.contact-section{grid-template-columns:15% 59% 26%;min-height:555px;padding:116px 0 110px;display:grid;position:relative}.contact-kicker{font:9px var(--app-font-mono);color:var(--violet);text-transform:uppercase;letter-spacing:.1em;flex-direction:column;gap:17px;display:flex}.contact-line{background:#bdcbcd;width:1px;height:78px}.contact-main h2{font-size:clamp(49px,6vw,76px)}.contact-main>p:not(.eyebrow){color:#6a7c7e;max-width:330px;margin:30px 0;font-size:13px;line-height:1.6}.contact-side{align-self:end;padding-bottom:4px}.contact-side p{font:9px var(--app-font-mono);color:#7f989b;text-transform:uppercase;letter-spacing:.09em;margin:0 0 10px}.contact-side a{color:var(--violet);align-items:center;gap:6px;font-size:13px;font-weight:800;text-decoration:none;display:inline-flex}.contact-location{line-height:1.75;margin-top:42px!important}.contact-location span{color:var(--ink);font:700 12px var(--app-font-sans);text-transform:none;letter-spacing:0}.site-footer{color:var(--paper);background:var(--violet-deep)}.footer-top{justify-content:space-between;min-height:278px;padding-top:62px;display:flex}.footer-tagline{color:#b6cccf;letter-spacing:-.04em;margin:38px 0 0;font-size:15px;line-height:1.35}.footer-nav{gap:95px;padding-right:9%;display:flex}.footer-nav>div{flex-direction:column;align-items:start;gap:8px;display:flex}.footer-nav p{font:9px var(--app-font-mono);color:var(--coral);text-transform:uppercase;letter-spacing:.1em;margin:0 0 10px}.footer-nav button,.footer-nav a{color:#d2dee0;align-items:center;gap:5px;font-size:11px;text-decoration:none;display:inline-flex}.footer-nav button:hover,.footer-nav a:hover{color:var(--coral)}.footer-bottom{color:#99b1b4;min-height:62px;font:9px var(--app-font-mono);border-top:1px solid #eaf4f638;justify-content:space-between;align-items:center;display:flex}.footer-bottom a{color:var(--coral);align-items:center;gap:4px;text-decoration:none;display:inline-flex}.modal-backdrop{z-index:50;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);background:#26474b99;place-items:center;padding:20px;animation:.2s fadeIn;display:grid;position:fixed;inset:0}.enquiry-modal{background:var(--paper);width:min(510px,100%);padding:53px 55px 45px;animation:.3s rise;position:relative;box-shadow:0 24px 70px #0d232640}.modal-close{position:absolute;top:18px;right:18px}.icon-button{color:var(--ink);cursor:pointer;background:0 0;border:0;place-items:center;display:grid}.enquiry-modal h2{font-size:52px}.modal-copy{color:#697b7d;max-width:345px;margin:22px 0 30px;font-size:13px;line-height:1.6}.enquiry-form{gap:15px;display:grid}.enquiry-form label{color:var(--ink);font:9px var(--app-font-mono);letter-spacing:.05em;text-transform:uppercase;gap:7px;display:grid}.enquiry-form input,.enquiry-form select{color:var(--ink);font:13px var(--app-font-sans);text-transform:none;background:0 0;border:0;border-bottom:1px solid #b7c6c8;outline:0;padding:8px 0}.enquiry-form input:focus,.enquiry-form select:focus{border-color:var(--violet)}.form-submit{width:max-content;margin-top:10px}.modal-footnote{color:#809294;font:10px var(--app-font-mono);margin:22px 0 0}.modal-footnote a{color:var(--violet)}.success-state{text-align:center;padding:30px 15px 15px}.success-mark{background:var(--lime);width:48px;height:48px;color:var(--ink);border-radius:50%;place-items:center;margin:0 auto 29px;display:grid}.success-state .eyebrow{margin-bottom:15px}.success-state .button{margin-top:10px}@keyframes fadeIn{0%{opacity:0}to{opacity:1}}@keyframes rise{0%{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}.reveal{animation:.75s cubic-bezier(.2,.8,.2,1) both reveal}.reveal-1{animation-delay:80ms}.reveal-2{animation-delay:.17s}.reveal-3{animation-delay:.28s}.reveal-4{animation-delay:.39s}@keyframes reveal{0%{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@media(max-width:900px){.section-shell,.header-inner{width:min(100% - 48px,700px)}.main-nav{gap:18px;margin-right:25px}.hero{grid-template-columns:46% 54%;min-height:650px;padding-top:70px}.hero-art{margin-top:5px}.product-visual-large{right:55px}.intro{grid-template-columns:12% 53% 35%}.product-grid{grid-template-columns:repeat(2,1fr)}.technology{grid-template-columns:45% 55%}.tech-content{padding-left:10%}.partner-inner{grid-template-columns:15% 55% 30%}.partner-list{padding-left:25px}.footer-nav{padding-right:0}}@media(max-width:680px){.announcement{padding:0 12px;font-size:8px}.announcement a{margin-left:3px}.site-header{height:72px}.header-inner,.section-shell{width:calc(100% - 38px)}.header-cta,.main-nav{display:none}.menu-toggle{display:block}.main-nav-open{background:var(--paper);flex-direction:column;gap:4px;margin:0;padding:18px 19px 24px;display:flex;position:absolute;top:72px;left:0;right:0;box-shadow:0 10px 20px #26474b17}.main-nav-open button{text-align:left;padding:12px 0;font-size:15px}.nav-mobile-cta{align-items:center;gap:5px;color:var(--violet)!important;display:flex!important}.hero{flex-direction:column;min-height:auto;padding-top:61px;display:flex}.hero-title{font-size:65px}.hero-text{margin:27px 0}.hero-actions{flex-wrap:wrap;gap:20px}.hero-art{width:calc(100% + 38px);height:390px;margin-top:52px;margin-left:-19px}.product-visual-large{width:300px;height:375px;top:2px;right:21%}.product-visual-large .pack-tube{width:125px;height:267px}.product-visual-large .pack-label strong{font-size:29px}.hero-sun{width:290px;height:290px;top:40px;right:4%}.hero-sticker{top:20px;right:17px}.hero-mini-card{bottom:18px;left:19px}.hero-bottom{gap:9px;margin:18px 0 50px;font-size:8px}.hero-bottom span:last-child{display:none}.marquee-band{height:57px}.marquee-track{gap:20px;font-size:16px}.intro{min-height:auto;padding:74px 0 93px;display:block}.section-index{margin-bottom:44px}.intro-heading h2{font-size:54px}.intro-copy{max-width:340px;padding:40px 0 0}.range-section{padding:78px 0 57px}.range-header{margin-bottom:37px;display:block}.range-header h2{font-size:57px}.range-note{width:100%;margin-top:30px}.category-row{margin-left:-19px;margin-right:-19px;padding-left:19px}.category-row button{flex:none;padding-right:16px}.product-grid{gap:9px}.product-card .product-visual{height:205px}.product-card-top{padding:12px 11px 0}.product-card-info{align-items:end;padding:12px 10px}.product-card-info h3{font-size:13px}.product-card-info p{max-width:110px;font-size:8px;line-height:1.3}.round-arrow{width:26px;height:26px}.pack-tube{width:79px;height:165px}.pack-label strong{font-size:17px}.pack-label i{margin-top:7px;font-size:6px}.pack-brush{transform:scale(.77)rotate(13deg)}.pack-floss{transform:scale(.74)}.pack-wash{transform:scale(.76)}.range-footer{padding-top:22px;display:block}.range-footer .text-link{margin-top:18px}.technology{flex-direction:column;padding:82px 0 90px;display:flex}.tech-visual{width:100%;height:320px;margin-bottom:63px}.tech-visual:before{width:275px;height:275px}.tech-disc{width:190px;height:190px}.tech-core{width:84px;height:84px}.tech-core svg{width:19px}.tech-core span{font-size:6px}.tech-content{padding:0}.tech-content h2{font-size:51px}.tech-lede{margin:28px 0 32px}.partner-inner{min-height:auto;padding:80px 0 84px;display:block}.partner-stamp{margin:0 0 57px}.partner-copy h2{font-size:54px}.partner-copy>p:not(.eyebrow){margin:26px 0 30px}.partner-list{border-top:1px solid #eaf4f640;border-left:0;gap:23px;margin-top:53px;padding:28px 0 0;display:grid}.contact-section{min-height:auto;padding:80px 0 85px;display:block}.contact-kicker{flex-direction:row;align-items:center;margin-bottom:59px}.contact-line{width:75px;height:1px}.contact-main h2{font-size:54px}.contact-main>p:not(.eyebrow){margin:25px 0 28px}.contact-side{margin-top:61px}.contact-location{margin-top:34px!important}.footer-top{min-height:auto;padding:52px 0 47px;display:block}.footer-tagline{margin-top:29px}.footer-nav{gap:65px;margin-top:53px;display:flex}.footer-bottom{gap:12px;min-height:auto;padding:20px 0 24px;font-size:8px;display:grid}.footer-bottom span:nth-child(2){display:none}.enquiry-modal{padding:45px 25px 30px}.enquiry-modal h2{font-size:45px}}
+
+/* ---------------------------------------------------------------------------
+   Fixes and additions on top of the recovered design system.
+   Everything above this point is the original design system, unchanged.
+   --------------------------------------------------------------------------- */
+
+/* --- Product tile colours -------------------------------------------------
+   The original build shipped `visual-lilac`, `visual-coral`, `visual-sky`,
+   `visual-lemon`, `visual-mint`, `visual-rose` and `visual-violet` as class
+   names with no rules behind them, so seven of the eight tiles rendered on a
+   transparent background. Only `visual-ink` had a definition. These are the
+   tints that were clearly intended, keyed to the brand tokens.
+   -------------------------------------------------------------------------- */
+/* Retinted 2026-09-05. The first set was keyed to the old cream-and-purple
+   palette and never followed the move to aquamarine, so `coral` was still a
+   #f6c7b9 peach at 77% saturation and `lemon` and `rose` a yellow-green and a
+   pink - loud against an #e8f3f6 page and reading as playful rather than as
+   clinical oral care. These sit in the brand's own arc, roughly hue 90-205 at
+   11-36% saturation, so the tiles differ enough to give the grid rhythm without
+   any of them competing with the product.
+
+   `visual-violet` stays purple: it is the serum's tile, and purple is the
+   serum's colour. Against a quiet grid it now reads as the deliberate accent it
+   was meant to be rather than one loud tile among several. */
+.visual-sky    { background: #c8dee6; }  /* coolest aqua        */
+.visual-lilac  { background: #dae4ea; }  /* pale blue           */
+.visual-ink    { background: #cfdcde; }  /* grey-teal           */
+.visual-mint   { background: #cce0d4; }  /* sage green          */
+.visual-coral  { background: #dde2d9; }  /* pale warm sage      */
+.visual-lemon  { background: #d7e4e0; }  /* cool eucalyptus     */
+.visual-rose   { background: #e2e3e5; }  /* near-neutral        */
+.visual-violet { background: #d3c6e2; }  /* the serum, on purpose */
+/* The strips are the other whitening product, so they take the serum's hue at a
+   lighter value - same 268, 90% lightness against the serum's 83% - rather than
+   a colour from elsewhere in the set. Its own class, because the tile it used
+   to share (visual-coral) also carries the copper tongue cleaner. */
+.visual-violet-soft { background: #e5ddee; }
+
+/* --- Skip link ------------------------------------------------------------ */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 20px;
+  font: 700 12px var(--app-font-sans);
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 16px;
+  top: 12px;
+}
+
+/* --- Range filter ---------------------------------------------------------
+   Filtering is a progressive enhancement: with JavaScript off every card
+   stays in the DOM and visible, so the full range is always crawlable.
+   -------------------------------------------------------------------------- */
+.product-card[hidden] { display: none; }
+
+.category-row button {
+  border-bottom: 2px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+.category-row button:hover { color: var(--ink); }
+.category-row button.category-active {
+  color: var(--ink);
+  border-bottom-color: var(--violet);
+}
+.category-row button.category-active span { color: var(--violet); }
+
+/* Nav and product CTAs are anchors now, not buttons -€ keep them looking the
+   same as the original while restoring real hrefs. */
+.main-nav a { color: inherit; }
+.main-nav a,
+.footer-nav a,
+.footer-nav button { text-decoration: none; }
+.round-arrow { text-decoration: none; }
+
+/* --- Range footer --------------------------------------------------------- */
+.range-count {
+  font: 10px var(--app-font-mono);
+  color: #677a7d;
+  letter-spacing: .04em;
+}
+
+/* --- Motion preferences --------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .marquee-track { animation: none; }
+}
+
+/* Reveal animations only run once JS marks the document ready; without JS the
+   content must not sit at opacity 0. */
+html:not(.js) .reveal { opacity: 1; animation: none; }
+
+/* --- Print ---------------------------------------------------------------- */
+@media print {
+  .announcement, .site-header, .marquee-band, .hero-art, .skip-link { display: none; }
+  .product-card { break-inside: avoid; }
+  body { background: #fff; color: #000; }
+}
+
+/* --- Scroll anchoring -----------------------------------------------------
+   Sections are targeted from the nav while the header is sticky, so each one
+   needs to clear it. */
+html { scroll-behavior: smooth; }
+#top, #thinking, #featured, #whitening, #range, #science, #buy, #contact { scroll-margin-top: 95px; }
+@media (max-width: 900px) {
+  #top, #thinking, #featured, #whitening, #range, #science, #buy, #contact { scroll-margin-top: 84px; }
+}
+
+/* --- Nav links ------------------------------------------------------------
+   The header nav styled only `.main-nav button`; these are anchors now so they
+   carry real hrefs. The footer rule already covers `.footer-nav a`, so leave
+   its colour and sizing alone. */
+.main-nav a {
+  color: inherit;
+  cursor: pointer;
+  padding: 7px 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+.main-nav a:hover { color: var(--violet); }
+.main-nav-open a { text-align: left; padding: 12px 0; font-size: 15px; }
+
+/* --- Reveal on scroll -----------------------------------------------------
+   With JS active, hold each block until the observer marks it revealed. */
+/* Transition rather than a fill-mode animation: a state change, not a one-shot
+   timeline, and it degrades to the end value if animation never runs. */
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: none;
+  transition: opacity .75s cubic-bezier(.2, .8, .2, 1),
+              transform .75s cubic-bezier(.2, .8, .2, 1);
+}
+html.js .reveal.is-revealed { opacity: 1; transform: none; }
+html.js .reveal-1 { transition-delay: 80ms; }
+html.js .reveal-2 { transition-delay: .17s; }
+html.js .reveal-3 { transition-delay: .28s; }
+html.js .reveal-4 { transition-delay: .39s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal { opacity: 1; }
+}
+
+/* --- Compositing cost -----------------------------------------------------
+   The original paints 19 blurred ellipses (filter: blur) plus 19 drop-shadowed
+   images beneath a sticky backdrop-filter header and an ever-running marquee, so
+   the compositor never goes idle and scrolling stalls.
+
+   The product shadows do not need a filter — a radial gradient gives the same
+   soft ellipse for no layer cost. The marquee gets its own layer so its
+   animation stops invalidating everything around it.
+   -------------------------------------------------------------------------- */
+.visual-shadow {
+  filter: none;
+  background: radial-gradient(ellipse at 50% 50%,
+              rgba(48, 38, 75, .26) 0%,
+              rgba(48, 38, 75, .14) 45%,
+              rgba(48, 38, 75, 0) 72%);
+}
+
+.marquee-track {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Card repaints stay inside the card. */
+.product-card { contain: paint; }
+
+/* The frosted header only needs its blur once it is actually over content. */
+.site-header:not(.site-header-scrolled) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Buttons rendered as anchors must not pick up the default link underline. */
+.button, .header-cta, .skip-link { text-decoration: none; }
+/* The mobile "Get in touch" link is forced visible with !important, so on
+   desktop it sat next to the "Partner with us" button saying the same thing.
+   It belongs to the mobile nav, which starts at 680 - not at 900, where this
+   rule used to draw the line and left the link showing on tablets. */
+@media (min-width: 681px) {
+  .nav-mobile-cta { display: none !important; }
+}
+/* Footer link columns shrink-wrap to their content, so a label plus its
+   trailing arrow wrapped onto a second line. Keep each link on one line and
+   let the column size to the full link. */
+.footer-nav > div { display: flex; flex-direction: column; align-items: flex-start; }
+.site-footer .footer-nav a { white-space: nowrap; }
+.footer-nav a svg { flex: none; }
+/* --- Hero photograph ------------------------------------------------------
+   The hero panel now carries a lifestyle shot rather than a pack render.
+   The source is 1400x781 (1.79:1) and the panel is nearer 1.27:1, so `cover`
+   crops the sides; centred keeps both the subject and the pack in frame.
+   -------------------------------------------------------------------------- */
+.hero-photo {
+  margin: 0;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Lift the overlays clear of the photo. */
+.hero-art .hero-sticker,
+.hero-art .hero-mini-card { z-index: 3; }
+
+/* The sticker sits over a bright window in the shot; a soft shadow keeps its
+   edge defined. */
+.hero-art .hero-sticker { box-shadow: 0 6px 18px rgba(48, 38, 75, .28); }
+.hero-art .hero-mini-card { box-shadow: 0 8px 22px rgba(48, 38, 75, .22); }
+/* ===========================================================================
+   Consumer sections: featured products, whitening story, where to buy.
+   =========================================================================== */
+
+/* --- Featured products ---------------------------------------------------- */
+.featured { padding: 112px 0 90px; }
+
+.featured-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 52px;
+}
+.featured-head h2 { font-size: clamp(50px, 6.4vw, 78px); }
+.featured-note {
+  color: #5f7477;
+  max-width: 300px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.feature-card {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  background: #fff;
+  min-width: 0;
+  transition: transform .25s, box-shadow .25s;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px rgba(77, 35, 126, .12);
+}
+
+.feature-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 16px;
+  min-height: 260px;
+}
+.feature-media img {
+  width: 100%;
+  height: auto;
+  max-height: 230px;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 12px rgba(48, 38, 75, .16));
+}
+
+.feature-body { padding: 30px 30px 28px; }
+.feature-kicker {
+  font: 9px var(--app-font-mono);
+  color: var(--violet);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin: 0 0 12px;
+}
+.feature-body h3 {
+  font-size: 21px;
+  letter-spacing: -.05em;
+  line-height: 1.1;
+  margin: 0 0 12px;
+}
+.feature-lede {
+  color: #647779;
+  font-size: 12.5px;
+  line-height: 1.65;
+  margin: 0 0 18px;
+}
+
+.feature-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 20px;
+  padding: 0;
+}
+.feature-chips li {
+  font: 9px var(--app-font-mono);
+  color: #5f7477;
+  letter-spacing: .04em;
+  border: 1px solid #cbd7d9;
+  border-radius: 99px;
+  padding: 5px 10px;
+}
+
+/* --- Whitening story ------------------------------------------------------ */
+.whitening-story { background: var(--lavender); padding: 104px 0; }
+
+.whitening-inner {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+  gap: 60px;
+}
+.whitening-figure { margin: 0; }
+.whitening-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  box-shadow: 0 22px 44px rgba(77, 35, 126, .16);
+}
+.whitening-copy h2 { font-size: clamp(48px, 5.6vw, 72px); }
+.whitening-copy > p:not(.eyebrow) {
+  color: #5f7477;
+  max-width: 400px;
+  margin: 28px 0 34px;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.whitening-points {
+  border-top: 1px solid #b4ced1;
+  max-width: 440px;
+  margin-bottom: 32px;
+}
+.whitening-points > div {
+  border-bottom: 1px solid #b4ced1;
+  display: flex;
+  gap: 20px;
+  padding: 20px 0;
+}
+.whitening-points h3 { margin: 0 0 5px; font-size: 14px; letter-spacing: -.03em; }
+.whitening-points p { color: #6d8082; margin: 0; font-size: 11.5px; line-height: 1.55; }
+
+/* --- Odds and ends -------------------------------------------------------- */
+/* The hero badge now carries a word rather than a number, so it needs smaller,
+   tighter type than the numeric sticker it replaced. */
+.hero-sticker-word { font-size: 13px; letter-spacing: -.03em; }
+.hero-sticker-word span { font-size: 8px; letter-spacing: .06em; }
+
+.hero-mini-card { text-decoration: none; transition: transform .2s; }
+.hero-mini-card:hover { transform: translateY(-3px); }
+
+.contact-trade {
+  color: #7f9295 !important;
+  font: 10px var(--app-font-mono) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  margin-top: 26px !important;
+  line-height: 1.6;
+}
+.contact-trade a { color: var(--violet); text-decoration: none; border-bottom: 1px solid #aec8cb; }
+
+@media (max-width: 900px) {
+  .featured-grid { grid-template-columns: 1fr; }
+  .whitening-inner { grid-template-columns: 1fr; gap: 44px; }
+  
+}
+
+@media (max-width: 680px) {
+  .featured { padding: 78px 0 60px; }
+  .featured-head { display: block; margin-bottom: 34px; }
+  .featured-head h2 { font-size: 54px; }
+  .featured-note { margin-top: 24px; max-width: 100%; }
+  .feature-card { grid-template-columns: 1fr; }
+  .feature-media { min-height: 210px; padding: 22px 14px; }
+  .feature-body { padding: 24px 20px 26px; }
+
+  .whitening-story { padding: 74px 0; }
+  .whitening-copy h2 { font-size: 50px; }
+
+
+}
+/* --- Range call-to-action band (homepage) --------------------------------- */
+.range-cta { background: var(--lavender); padding: 96px 0; }
+.range-cta-inner {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  align-items: center;
+  gap: 60px;
+}
+.range-cta-copy h2 { font-size: clamp(46px, 5.4vw, 70px); }
+.range-cta-copy > p:not(.eyebrow) {
+  color: #5f7477;
+  max-width: 420px;
+  margin: 26px 0 34px;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.range-cta-figure { margin: 0 0 0 auto; max-width: 400px; }
+.range-cta-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  box-shadow: 0 22px 44px rgba(77, 35, 126, .16);
+}
+/* --- Subpage header (range.html) ------------------------------------------ */
+.page-head { padding: 84px 0 56px; }
+.page-head h1 {
+  font: 800 clamp(50px, 6.4vw, 86px)/.92 var(--app-font-sans);
+  letter-spacing: -.09em;
+  margin: 0 0 26px;
+}
+.page-head > p {
+  color: #5f7477;
+  max-width: 430px;
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.crumb {
+  font: 9px var(--app-font-mono);
+  color: #7b8e91;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  display: flex;
+  gap: 9px;
+  margin-bottom: 30px;
+}
+.crumb a { color: var(--violet); text-decoration: none; }
+.crumb a:hover { border-bottom: 1px solid var(--violet); }
+.crumb [aria-current] { color: #7b8e91; }
+
+/* On the products page the grid is the whole point, so it loses the tinted
+   band it had as a homepage section. */
+.page-head + .range-section { background: transparent; padding-top: 0; }
+
+@media (max-width: 680px) {
+  .range-cta { padding: 74px 0; }
+  .range-cta-copy h2 { font-size: 48px; }
+  .page-head { padding: 56px 0 38px; }
+  .page-head h1 { font-size: 52px; }
+}
+
+@media (max-width: 900px) {
+  .range-cta-inner { grid-template-columns: 1fr; gap: 40px; }
+  .range-cta-figure { max-width: 460px; }
+}
+/* --- Brand mark ------------------------------------------------------------
+   Larger than the recovered design's 137px; the header has the room and the
+   wordmark was reading small against the nav.
+
+   Both lockup PNGs shipped with 11.3% transparent padding on each side, which
+   held the mark ~20px right of the margin its box sat on. They are cropped to
+   the artwork now, so these widths are the old ones times 467/603 - the mark is
+   the size it always was, and its left edge is where the box's left edge is. */
+.brand-mark img { width: 136px; }
+@media (max-width: 680px) {
+  .brand-mark img { width: 110px; }
+}
+/* ===========================================================================
+   Rhythm pass. Successive edits had left every section on its own spacing and
+   heading size; these two blocks put them back on one scale.
+   =========================================================================== */
+
+/* --- One heading size for every section ----------------------------------
+   There were seven competing rules (82 / 80 / 78 / 76 / 72 / 70 / 69px), so
+   headings of identical rank rendered at visibly different sizes down the page. */
+.intro-heading h2,
+.featured-head h2,
+.whitening-copy h2,
+.range-cta-copy h2,
+.tech-content h2,
+.contact-main h2,
+.range-header h2,
+.partner-copy h2 {
+  font-size: clamp(46px, 5.6vw, 74px);
+}
+
+/* --- One vertical rhythm --------------------------------------------------
+   Section padding ran 96 / 104 / 112 / 116 / 120 / 125px. One value reads as
+   deliberate; six read as drift. */
+.featured,
+.whitening-story,
+.range-cta,
+.technology,
+.contact-section { padding-top: 112px; padding-bottom: 112px; }
+.intro { padding-top: 112px; }
+
+@media (max-width: 680px) {
+  .intro-heading h2,
+  .featured-head h2,
+  .whitening-copy h2,
+  .range-cta-copy h2,
+  .tech-content h2,
+  .contact-main h2,
+  .range-header h2,
+  .partner-copy h2 {
+    font-size: 46px;
+  }
+
+  .featured,
+  .whitening-story,
+  .range-cta,
+  .technology,
+  .contact-section { padding-top: 78px; padding-bottom: 78px; }
+  .intro { padding-top: 78px; }
+}
+/* The intro grid was authored as three columns: a section-index gutter, the
+   heading, then the copy. The index is gone (its number moved into the eyebrow,
+   matching every other section), so the grid is two columns now - without this
+   the heading inherits the narrow gutter column and wraps a word per line.
+
+   The serum photograph now takes the right-hand column, so the heading and the
+   copy stack in the left one. That keeps the eyebrow on the left margin, in line
+   with every other section, and gives the heading a wider measure than before. */
+.intro {
+  grid-template-columns: minmax(0, 1fr) 44%;
+  /* Row two takes the slack when the photo column runs deeper than the text, so
+     the two never drift apart and the rule below always sits under both. */
+  grid-template-rows: auto 1fr auto;
+  column-gap: 72px;
+  align-items: start;
+  padding-bottom: 75px;
+  /* The recovered 545px min-height set this section's rhythm before padding did.
+     Left in, it feeds slack to the 1fr row at middling widths and opens a gap
+     above the rule. */
+  min-height: auto;
+}
+.intro-heading { grid-column: 1; }
+.intro-copy {
+  grid-column: 1;
+  /* The recovered rule bottom-aligned the copy against the heading column it used
+     to sit beside. Stacked under the heading, it has to start at the top. */
+  align-self: start;
+  max-width: 470px;
+  margin-top: 34px;
+  padding-bottom: 0;
+}
+
+/* One hairline runs the whole width of the section, under both columns, and the
+   link sits on it. */
+.intro-foot {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  border-top: 1px solid #c5dbdf;
+  margin: 46px 0 0;
+  padding-top: 12px;
+}
+
+/* The photograph runs the full width of its column. */
+.intro-object {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 100%;
+  margin: 0;
+}
+.intro-object img {
+  width: 100%;
+  height: auto;
+}
+
+/* The lockup PNG carried 11.3% transparent padding on each side, which pushed
+   the footer logo about 15px to the right of the tagline beneath it. The white
+   copy is now cropped to the artwork, so this width keeps it the size it was.
+   (The teal copy in the header still has its padding, and its own left margin
+   is set by a wider shell, so it is left alone.) */
+.brand-mark-light img { width: 106px; }
+
+/* The marquee shifts by 25% of the track, which has to equal one of its four
+   passes. It does not quite: there is a gap between every pair of items but
+   none after the last, so the track is one gap short of four whole passes and
+   the loop jumped ~9px on every restart. A trailing pad of one gap squares it. */
+.marquee-track { padding-right: 34px; }
+@media (max-width: 680px) {
+  .marquee-track { padding-right: 20px; }
+}
+
+/* The header ran on a 1360px shell while the content runs on 1220px, so above
+   ~1316px the logo sat 62px outside the column everything below it lines up to.
+   One shell width for both puts the mark on the content margin. */
+.header-inner { width: min(1220px, 100% - 96px); }
+
+/* ===========================================================================
+   Category ribbon.
+
+   Whitening, Devices, Toothpaste and All products drop a full-width band under
+   the header listing what is inside them. No JavaScript: the band is shown by
+   :hover for pointers and :focus-within for keyboards, which means it also
+   works before script.js has run.
+   =========================================================================== */
+.main-nav {
+  /* The nav has to fill the header's height, so the item a pointer is on stays
+     hovered all the way down to the band. Without this the nav is only as tall
+     as its text and the band closes in the gap. */
+  align-self: stretch;
+  align-items: center;
+}
+.nav-item {
+  /* Positioned, so the panel hangs off the item rather than the header - and
+     stretched to the header's height, so top:100% still lands on the header's
+     bottom edge and the pointer keeps the item hovered on the way down. */
+  align-self: stretch;
+  align-items: center;
+  display: flex;
+  position: relative;
+}
+.nav-ribbon {
+  visibility: hidden;
+  opacity: 0;
+  z-index: 1;
+  /* Sized to its longest line, never narrower than the nav item above it. */
+  width: max-content;
+  min-width: 100%;
+  max-width: 340px;
+  background: var(--paper);
+  border: 1px solid #cbdde0;
+  padding: 14px 18px 12px;
+  transition: opacity .18s, visibility .18s;
+  position: absolute;
+  top: 100%;
+  left: -18px;
+  box-shadow: 0 14px 26px #26474b1f;
+}
+/* The last group sits near the right edge, so it opens leftwards. */
+.nav-item-end .nav-ribbon { left: auto; right: -18px; }
+.nav-item:hover .nav-ribbon,
+.nav-item:focus-within .nav-ribbon {
+  visibility: visible;
+  opacity: 1;
+}
+/* One link per line: the panel is only as wide as its longest entry. */
+.nav-ribbon-list {
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 10px;
+  padding: 0;
+  display: flex;
+}
+.nav-ribbon-list a {
+  color: var(--ink);
+  padding: 4px 0;
+  font-size: 12px;
+  font-weight: 700;
+  display: block;
+}
+.nav-ribbon-list a:hover { color: var(--violet); }
+.nav-ribbon-all {
+  color: var(--violet);
+  border-top: 1px solid #cbdde0;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  padding-top: 11px;
+  font-size: 10px;
+  font-weight: 800;
+  display: flex;
+}
+
+/* The anchored card would otherwise sit under the sticky header. */
+.product-card { scroll-margin-top: 105px; }
+
+/* ===========================================================================
+   Enquiry modal.
+   The design system styled the dialog, the form and the success state but the
+   markup was missing, so these are only the gaps it left.
+   =========================================================================== */
+
+/* .modal-backdrop sets display:grid, which outranks the UA rule for [hidden].
+   Without this the dialog is open on every page load. */
+.modal-backdrop[hidden] { display: none; }
+
+/* The system styled input and select but never a textarea. */
+.enquiry-form textarea {
+  color: var(--ink);
+  font: 13px var(--app-font-sans);
+  text-transform: none;
+  background: 0 0;
+  border: 0;
+  border-bottom: 1px solid #b7c6c8;
+  outline: 0;
+  padding: 8px 0;
+  resize: vertical;
+}
+.enquiry-form textarea:focus { border-color: var(--violet); }
+.enquiry-form select { appearance: none; border-radius: 0; }
+.form-error {
+  color: #a3402f;
+  font: 10px/1.5 var(--app-font-mono);
+  margin: 0;
+}
+.enquiry-modal .eyebrow { margin-bottom: 14px; }
+.enquiry-modal h2 {
+  line-height: .95;
+  /* The -.09em brand tracking closes the gap in "Ask us" at this size, and it
+     reads as one word. Buy the space back without loosening the letters. */
+  word-spacing: .12em;
+}
+.success-state .modal-copy { margin-left: auto; margin-right: auto; }
+
+/* The dialog is taller than a laptop viewport once the browser chrome is off.
+   A centred grid item with nowhere to go gets clipped at the top and cannot be
+   scrolled back to, so the backdrop scrolls and centring gives way when it must. */
+.modal-backdrop {
+  align-items: safe center;
+  overflow-y: auto;
+}
+@media (max-height: 760px) {
+  .enquiry-modal { padding-top: 36px; padding-bottom: 32px; }
+  .enquiry-modal h2 { font-size: 42px; }
+  .modal-copy { margin: 18px 0 24px; }
+}
+
+@media (max-width: 900px) {
+  /* Six nav items and the button no longer fit the 700px shell here. The nav is
+     the more useful of the two; "Ask us a question" is still in the contact
+     section and the footer, and returns with the menu below 680. */
+  .header-cta { display: none; }
+  .main-nav { gap: 22px; margin-right: 0; }
+}
+
+@media (max-width: 680px) {
+  /* In the stacked menu there is no panel to drop: each group's links sit under
+     their heading, always open, indented one step.
+     align-items:center centres the desktop row; here the same property would
+     centre every link across the menu. */
+  .main-nav { align-self: auto; align-items: stretch; }
+  .nav-item { flex-direction: column; align-items: stretch; }
+  .nav-ribbon,
+  .nav-item-end .nav-ribbon {
+    visibility: visible;
+    opacity: 1;
+    background: 0 0;
+    border: 0;
+    width: auto;
+    max-width: none;
+    padding: 0 0 6px 14px;
+    position: static;
+    box-shadow: none;
+  }
+  .nav-ribbon-list { gap: 0; margin: 0; flex-direction: column; }
+  .nav-ribbon-list a { padding: 8px 0; font-size: 13px; font-weight: 500; }
+  .nav-ribbon-all { border: 0; padding: 8px 0 4px; }
+  .product-card { scroll-margin-top: 88px; }
+}
+
+/* The recovered mobile rule hid the last child of .hero-bottom to drop the
+   "A Pharmascient brand" label. That label is gone from the markup, so the rule
+   itself is now the last child - and would disappear below 680 without this. */
+.hero-bottom span.hero-rule { display: block; }
+
+/* ===========================================================================
+   The range grid on a phone.
+
+   Two columns on a 390px screen left each card 172px wide, which put the
+   description in a 110px box at 8px - unreadable, and the arrow crushed against
+   the title. One product per row, turned on its side: the picture takes a fixed
+   124px and the words get everything else. It is also no taller overall, since
+   nineteen short rows beat ten tall ones.
+   =========================================================================== */
+/* ===========================================================================
+   Product zoom.
+   The round arrow on every card used to open a mailto: for that one product -
+   nineteen ways to compose the same email. It opens the photograph instead.
+   =========================================================================== */
+.zoom-backdrop {
+  z-index: 60;
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  background: #26474bdb;
+  place-items: center;
+  padding: 24px;
+  animation: .2s fadeIn;
+  display: grid;
+  position: fixed;
+  inset: 0;
+}
+/* place-items on the backdrop outranks the UA rule for [hidden]. */
+.zoom-backdrop[hidden] { display: none; }
+.zoom-figure {
+  max-width: min(760px, 100%);
+  margin: 0;
+  animation: .3s rise;
+}
+.zoom-figure img {
+  background: var(--paper);
+  width: 100%;
+  max-height: 74vh;
+  object-fit: contain;
+  display: block;
+}
+/* Picker for products that have more than one picture; absent when they do not. */
+.zoom-thumbs {
+  /* Colour variants can run to five or more shots, so the picker scrolls on one
+     line rather than wrapping. "safe center" keeps it centred when it fits and
+     falls back to flush-start when it overflows, so the first thumb stays
+     reachable. */
+  justify-content: safe center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-bottom: 4px;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.zoom-thumb { flex: 0 0 auto; }
+.zoom-thumbs[hidden] { display: none; }
+.zoom-thumb {
+  cursor: pointer;
+  background: var(--paper);
+  border: 1px solid #ffffff40;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  transition: border-color .2s, opacity .2s;
+  opacity: .55;
+}
+.zoom-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.zoom-thumb:hover { opacity: .85; }
+.zoom-thumb.is-current { border-color: var(--coral); opacity: 1; }
+
+.zoom-figure figcaption {
+  color: #cfe0e2;
+  text-align: center;
+  margin-top: 16px;
+  font: 500 10px var(--app-font-mono);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.zoom-close {
+  color: var(--paper);
+  position: absolute;
+  top: 18px;
+  right: 18px;
+}
+
+/* Two columns still, but the recovered rule pins the description to a 110px box
+   at 8px whatever the card width - on a 600-680px screen that is a third of the
+   card left unused and type too small to read. */
+@media (max-width: 680px) {
+  .product-card-info p { max-width: none; font-size: 9.5px; line-height: 1.4; }
+}
+
+@media (max-width: 600px) {
+  .product-grid { grid-template-columns: 1fr; gap: 10px; }
+
+  .product-card {
+    grid-template-columns: 124px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    display: grid;
+  }
+  .product-card .product-visual {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    height: 100%;
+    min-height: 152px;
+  }
+  .official-product-image { width: 92%; height: 88%; }
+  .visual-shadow { width: 74px; height: 14px; bottom: 12px; }
+
+  .product-card-top {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 13px 14px 0;
+  }
+  .product-card-info {
+    /* The rule between picture and text made sense stacked; side by side it cuts
+       the text block in half. */
+    border-top: 0;
+    grid-column: 2;
+    grid-row: 2;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 14px 14px;
+  }
+  /* A flex item's floor is its content, so without this the description pushes
+     the arrow off the card and runs under the edge instead of wrapping. */
+  .product-card-info > div { min-width: 0; }
+  .product-card-info h3 { margin-bottom: 5px; font-size: 15px; }
+  .product-card-info p { max-width: none; font-size: 10.5px; line-height: 1.45; }
+  .round-arrow { flex: none; width: 30px; height: 30px; }
+}
+
+@media (max-width: 900px) {
+  .intro { grid-template-columns: minmax(0, 1fr) 42%; column-gap: 44px; }
+}
+@media (max-width: 680px) {
+  /* The recovered rule drops .intro back to display:block below 680, so the
+     stack is already vertical - the column widths just have to let go and the
+     photo runs full width under the copy. */
+  .intro-copy { max-width: 100%; margin-top: 28px; }
+  .intro-object { width: 100%; margin-top: 40px; }
+  .intro-foot { margin-top: 40px; }
+}
+/* Cards in a row are equal height, but a title that wraps to two lines pushed
+   its card's CTA ~23px below its neighbour's. Pin the CTA to the bottom so the
+   row reads on one line. */
+.feature-body { display: flex; flex-direction: column; }
+.feature-body .feature-lede { margin-bottom: 18px; }
+.feature-body .feature-chips { margin-bottom: 22px; }
+.feature-body .text-link { margin-top: auto; align-self: flex-start; }
+/* The recovered sections carried min-heights that set their own rhythm. Now
+   that padding does that job, the two stack and leave large voids, so the
+   min-heights go. */
+.technology, .contact-section { min-height: auto; }
+
+/* 15% of left padding left the heading column too narrow for the unified type
+   size - "Gentle by nature." was breaking across two lines. */
+.tech-content { padding: 0 4% 0 9%; }
+@media (max-width: 680px) {
+  /* The recovered rule left this at 93px while every other section moved to 78. */
+  .intro { padding-bottom: 78px; }
+}
+/* ===========================================================================
+   Purple is reserved for the whitening serum.
+   The theme is aquamarine throughout; the serum's tile and the whitening
+   section keep the lavender/violet identity so the purple reads as deliberate
+   product colour rather than leftover theme.
+   =========================================================================== */
+.whitening-story { background: #E9DEEF; }
+.whitening-story .eyebrow { color: #7134C4; }
+.whitening-points { border-top-color: #C8B4D1; }
+.whitening-points > div { border-bottom-color: #C8B4D1; }
+.whitening-points .point-number { color: #7134C4; }
+.whitening-story .button-primary { background: #7134C4; }
+.whitening-story .button-primary:hover { background: #4D237E; }
+
+/* .visual-violet is the serum tile and is intentionally left purple. */
+/* The range band's figure is a landscape frame now, not a portrait one. A
+   400px column would render it only ~270px tall beside a ~280px copy block,
+   so the column widens to give the image presence. */
+.range-cta-inner { grid-template-columns: 1fr 600px; }
+.range-cta-figure { max-width: 600px; }
+@media (max-width: 900px) {
+  .range-cta-inner { grid-template-columns: 1fr; }
+  .range-cta-figure { max-width: 100%; }
+}
+/* ===========================================================================
+   Product pages.
+   One page per product, so a search for a single item has somewhere to land.
+   =========================================================================== */
+.product-page {
+  grid-template-columns: 44% minmax(0, 1fr);
+  column-gap: 64px;
+  align-items: start;
+  padding: 8px 0 96px;
+  display: grid;
+}
+.product-figure {
+  place-items: center;
+  min-height: 420px;
+  margin: 0;
+  padding: 32px;
+  display: grid;
+}
+.product-figure .official-product-image {
+  width: 78%;
+  height: auto;
+  filter: drop-shadow(0 18px 14px #26474b29);
+}
+.product-detail h1 {
+  font: 800 clamp(38px, 4.2vw, 54px)/1 var(--app-font-sans);
+  letter-spacing: -.055em;
+  margin: 0 0 20px;
+}
+.product-lede {
+  color: #5f7477;
+  max-width: 460px;
+  margin: 0 0 26px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.product-specs {
+  border-top: 1px solid #c5d0d2;
+  max-width: 460px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+.product-specs li {
+  color: #5f7477;
+  border-bottom: 1px solid #c5d0d2;
+  padding: 12px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+/* The other pictures of this product, when there are any. */
+.product-more {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+.product-more li {
+  background: var(--lavender);
+  width: 84px;
+  height: 84px;
+  padding: 6px;
+}
+.product-more img { width: 100%; height: 100%; object-fit: contain; }
+.product-back { margin: 22px 0 0; }
+
+/* Siblings in the same category - the internal links that make the set
+   crawlable rather than nineteen dead ends. */
+.related { border-top: 1px solid #c5dbdf; padding: 56px 0 96px; }
+.related-head {
+  font: 500 10px var(--app-font-mono);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--violet);
+  margin: 0 0 26px;
+}
+.related-grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  display: grid;
+}
+.related-card {
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform .25s;
+  display: block;
+}
+.related-card:hover { transform: translateY(-4px); }
+.related-media {
+  place-items: center;
+  height: 190px;
+  padding: 18px;
+  display: grid;
+}
+.related-media img { width: 62%; height: auto; }
+.related-name {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .product-page { grid-template-columns: 1fr; gap: 34px; padding-bottom: 66px; }
+  .product-figure { min-height: 300px; }
+  .related { padding: 44px 0 66px; }
+}
+@media (max-width: 600px) {
+  .product-figure { min-height: 240px; padding: 20px; }
+  .related-grid { grid-template-columns: 1fr; gap: 10px; }
+  .related-card { grid-template-columns: 124px minmax(0, 1fr); align-items: center; gap: 14px; display: grid; }
+  .related-media { height: 116px; padding: 12px; }
+  .related-name { margin: 0; }
+}
+
+/* ===========================================================================
+   Reviews, quoted from the product's Amazon.ae listing.
+   Stars carry the brand teal rather than the usual marketplace gold, and there
+   is no verified badge - see the note in _reviews.py for why.
+   =========================================================================== */
+.reviews { border-top: 1px solid #c5dbdf; padding: 56px 0 8px; }
+.reviews-head {
+  font: 500 10px var(--app-font-mono);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--violet);
+  margin: 0 0 26px;
+}
+.review-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+.review {
+  background: var(--paper);
+  border: 1px solid #cbdde0;
+  padding: 22px 24px 24px;
+}
+.review-head {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0 0 4px;
+  display: flex;
+}
+.review-name { font-size: 14px; font-weight: 800; }
+.review-stars {
+  color: var(--violet);
+  align-items: center;
+  gap: 2px;
+  display: inline-flex;
+}
+.review-source {
+  font: 500 9px var(--app-font-mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #8aa0a3;
+  margin: 0 0 14px;
+}
+.review-title { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
+.review-body { color: #5f7477; margin: 0; font-size: 13px; line-height: 1.65; }
+.reviews-note {
+  color: #8aa0a3;
+  border-top: 1px solid #c5dbdf;
+  margin: 26px 0 0;
+  padding-top: 14px;
+  font: 10px/1.6 var(--app-font-mono);
+}
+
+@media (max-width: 680px) {
+  .reviews { padding-top: 44px; }
+  .review-grid { grid-template-columns: 1fr; gap: 10px; }
+  .review { padding: 18px 18px 20px; }
+}
+
+/* --- Colour variants -------------------------------------------------------
+   Only the two products that come in more than one handle colour carry this,
+   so it reads as a real affordance rather than a decoration on every page. */
+.product-colours {
+  margin-top: 18px;
+  text-align: center;
+}
+.product-colours .text-link { font-size: 10px; }
+
+/* --- Product renders cropped to the product --------------------------------
+   The renders used to share one canvas (994x1200), so every tile got the same
+   shape whatever was in it. They are now cropped to the pack, which makes the
+   product fill the tile but leaves aspect ratios running from 0.25 (a
+   toothbrush blister) to 1.57 (the strips carton).
+
+   Desktop tiles have a fixed height, so they do not care. At <=600px the tile
+   takes its height from the card row, and an in-flow image would set that
+   height itself - a 0.25 render would push one card to three times the height
+   of its neighbour. Out of flow, the tile keeps its own shape and object-fit
+   does the scaling. */
+.product-card .official-product-image {
+  /* Explicit percentages, not inset with auto sizing: for an absolutely
+     positioned REPLACED element the intrinsic size wins and the offsets are
+     ignored, so `inset` alone left the image at its natural height and the tile
+     clipped it. */
+  position: absolute;
+  top: 5%;
+  left: 4%;
+  width: 92%;
+  height: 90%;
+}
+
+/* The product-page figure sized the render by width alone, which was fine when
+   every render shared a 0.83 canvas. Cropped to the pack, CR180 is 0.27, and
+   78% of the column width made a 1395px-tall image in a 1435px-tall figure.
+   Bounding both ways lets the pack be as large as fits either dimension. */
+.product-figure .official-product-image {
+  width: auto;
+  height: auto;
+  max-width: 78%;
+  max-height: 470px;
+}
+
+/* Same width-only sizing as the figure had, and .related-media is a fixed
+   190px (116px on small screens) with visible overflow - so a cropped 0.27
+   render drew 243px tall and spilled out of the card over the footer. */
+.related-media img {
+  /* A pixel cap, not 100%: the tile is a grid whose single auto row does not
+     give the item a definite height to resolve a percentage against, so
+     max-height: 100% computed to no limit and the image still spilled.
+     190px tile less 18px padding either side, 116px less 12px below 900px. */
+  width: auto;
+  height: auto;
+  max-width: 62%;
+  max-height: 154px;
+}
+@media (max-width: 900px) {
+  .related-media img { max-height: 92px; }
+}
+
+/* --- No cast shadow under the products ------------------------------------
+   Two shadows were stacked on every product: a blurred ellipse element
+   (.visual-shadow) sitting on the tile, and a drop-shadow filter on the image
+   itself. That was tuned when every render floated small in the middle of a
+   994x1200 canvas. Now the renders are cropped to the pack and the two
+   photographs are relit onto the page colour, so the pack fills its tile and
+   the ellipse pokes out from behind it while the filter casts a second shadow
+   in a different direction, on top of whatever lighting each shot already has.
+
+   The card's own hover lift is left alone - that is an interaction cue, not a
+   shadow under the product. */
+.visual-shadow { display: none; }
+.official-product-image,
+.product-figure .official-product-image { filter: none; }
+
+
+/* ===========================================================================
+   Motion
+   ---------------------------------------------------------------------------
+   Everything on the site entered the same way: one reveal, fade plus an 18px
+   rise, four stagger delays, applied to headings, photographs and product grids
+   alike, once, and then nothing moved again. What follows varies the entrance by
+   what the thing is, and ties some of it to scroll position rather than to a
+   single crossing of a threshold.
+   ======================================================================== */
+
+/* --- Cross-page transitions ------------------------------------------------
+   Nineteen product pages and a range page are separate documents, so every
+   product click was a white reload. This makes the browser cross-fade between
+   them, and morph the pack from its card into the product page's picture: the
+   two images share a view-transition-name, so the browser treats them as one
+   element moving rather than two elements swapping.
+
+   Names must be unique among rendered elements. Filtered-out cards are
+   display:none and so are not rendered, which is why the whole set can be
+   declared at once. Chrome, Edge and Safari honour this; Firefox ignores the
+   at-rule and navigates exactly as before. */
+@view-transition { navigation: auto; }
+
+/* Only the product page declares a name statically - one element, and it is
+   always the other half of the morph. The range page names the card being
+   clicked, from script, on pageswap. Declaring all twenty-three up front would work,
+   but view-transition-name forces containment on every one of them, and those
+   cards already carry contain: paint; there is no reason to hold twenty-three
+   permanent containment contexts to animate one. */
+[data-product="cr409"] .official-product-image { view-transition-name: prod-cr409; }
+[data-product="brush-heads"] .official-product-image { view-transition-name: prod-brush-heads; }
+[data-product="cr503"] .official-product-image { view-transition-name: prod-cr503; }
+[data-product="cr310"] .official-product-image { view-transition-name: prod-cr310; }
+[data-product="cr311"] .official-product-image { view-transition-name: prod-cr311; }
+[data-product="cr320"] .official-product-image { view-transition-name: prod-cr320; }
+[data-product="cr325"] .official-product-image { view-transition-name: prod-cr325; }
+[data-product="cr180"] .official-product-image { view-transition-name: prod-cr180; }
+[data-product="cr150"] .official-product-image { view-transition-name: prod-cr150; }
+[data-product="cr120"] .official-product-image { view-transition-name: prod-cr120; }
+[data-product="cr110"] .official-product-image { view-transition-name: prod-cr110; }
+[data-product="cr228"] .official-product-image { view-transition-name: prod-cr228; }
+[data-product="cr090"] .official-product-image { view-transition-name: prod-cr090; }
+[data-product="cr235"] .official-product-image { view-transition-name: prod-cr235; }
+[data-product="pf-refill"] .official-product-image { view-transition-name: prod-pf-refill; }
+[data-product="interfloss"] .official-product-image { view-transition-name: prod-interfloss; }
+[data-product="cr220"] .official-product-image { view-transition-name: prod-cr220; }
+[data-product="cr210"] .official-product-image { view-transition-name: prod-cr210; }
+[data-product="tc-loop"] .official-product-image { view-transition-name: prod-tc-loop; }
+[data-product="tc-rainbow"] .official-product-image { view-transition-name: prod-tc-rainbow; }
+[data-product="cr242"] .official-product-image { view-transition-name: prod-cr242; }
+[data-product="cr124"] .official-product-image { view-transition-name: prod-cr124; }
+[data-product="cr259"] .official-product-image { view-transition-name: prod-cr259; }
+
+
+::view-transition-old(root) { animation-duration: .32s; }
+::view-transition-new(root) { animation-duration: .32s; }
+::view-transition-group(*) { animation-duration: .42s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+
+/* The API does not consult the motion preference on its own. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+/* --- Scroll-linked motion --------------------------------------------------
+   Reveals are binary: hidden, then shown. These are driven by where the element
+   sits in the viewport, so a photograph keeps settling as you scroll rather than
+   arriving once. animation-timeline runs off the main thread, which matters on a
+   page that has frozen a renderer before over stacked blur layers.
+
+   Left out of the settle: .product-figure images on product pages, which are the
+   morph target above, and card images, which already carry a hover transform. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-photo img {
+      animation: hero-drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    @keyframes hero-drift {
+      from { transform: scale(1.07) translateY(-1.5%); }
+      to   { transform: scale(1.07) translateY(1.5%); }
+    }
+
+    .feature-media img,
+    .whitening-figure img,
+    .range-cta-figure img {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 12% cover 42%;
+    }
+    @keyframes settle {
+      from { transform: scale(1.05); opacity: .75; }
+      to   { transform: none; opacity: 1; }
+    }
+  }
+}
+
+/* --- Colourway preview on hover --------------------------------------------
+   CR210 comes in four handle colours and CR124 in two, and until now you had to
+   open the zoom to find that out. The second layer is inserted by script and
+   only for cards whose card markup says its extra shots are colourways, so this
+   is dynamism from actual product range rather than decoration. */
+.product-card .variant-layer {
+  z-index: 2;
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+.product-card .variant-layer.is-on { opacity: 1; }
+
+/* ###########################################################################
+   v55 - fluid redesign (Dec 2026)
+   One type family (Manrope, self-hosted), readable sizes, soft geometry, and
+   colour that flows between sections. This block sits last on purpose: shared
+   chrome and subpages are restyled here over the rules above, and everything
+   new on the home page is prefixed fx-.
+   ######################################################################## */
+
+:root {
+  /* The old serif and mono roles now resolve to the one family. */
+  --app-font-serif: var(--app-font-sans);
+  --app-font-mono: var(--app-font-sans);
+  --soft: #4b676b;
+  --r: 32px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+body { background: var(--paper); font-family: var(--app-font-sans); }
+/* clip, not hidden: hidden makes this a scroll container, which quietly
+   disabled every position:sticky inside it - the header included. */
+.clair-site { overflow: clip; font-size: 16px; transition: background-color .9s ease; }
+.clair-site[data-tone="lilac"] { background: #ebe1f7; }
+.clair-site[data-tone="aqua"] { background: #cfe8ea; }
+.js .fluid { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.clair-site ::selection { background: var(--coral); color: var(--ink); }
+
+/* --- Type ---------------------------------------------------------------- */
+.hero-title, h2, .page-head h1, .product-detail h1 { font-weight: 700; letter-spacing: -.045em; line-height: 1.02; text-wrap: balance; }
+h1 em, h2 em, .enquiry-modal h2 em, .sg-store h3 em { font: inherit; letter-spacing: inherit; }
+.eyebrow, .feature-kicker, .related-head, .reviews-head, .crumb, .review-source,
+.product-card-top, .product-badge, .range-count, .hero-mini-card span, .footer-nav p, .contact-side p,
+.contact-location, .contact-trade, .sg-store-meta dt { text-transform: none !important; letter-spacing: 0 !important; font-weight: 600; font-size: 14px !important; }
+.product-badge { font-size: 13px !important; }
+.hero-text, .product-lede, .page-head > p, .featured-note, .modal-copy, .contact-main > p:not(.eyebrow) { font-size: 17px; line-height: 1.6; color: var(--soft); max-width: 34em; }
+.feature-lede, .product-specs li, .review-body, .sg-note p, .sg-store address { font-size: 15px; color: var(--soft); }
+.sg-store address { color: #c9dbdd; }
+.reviews-note, .modal-footnote, .form-error { font-size: 13px; }
+.feature-chips li { font-size: 13px; font-weight: 600; padding: 7px 13px; }
+.feature-body h3 { font-size: 24px; letter-spacing: -.035em; }
+.contact-side a, .sg-note h4 { font-size: 16px; }
+
+/* --- Buttons and links ---------------------------------------------------- */
+.button, .header-cta { border-radius: 99px; font-size: 15px; font-weight: 700; padding: 17px 26px; text-decoration: none; transition: background-color .3s, color .3s, box-shadow .4s, transform .4s var(--ease); }
+.button:hover, .header-cta:hover { transform: none; box-shadow: 0 10px 26px -10px #0a556099; }
+.button:active { transform: scale(.97); }
+.button svg, .text-link svg, .header-cta svg { transition: transform .4s var(--ease); }
+.button:hover svg, .text-link:hover svg, .header-cta:hover svg { transform: translate(3px, -3px); }
+.button:hover svg:has(use[href="#i-dr"]), .text-link:hover svg:has(use[href="#i-dr"]) { transform: translate(3px, 3px); }
+.button-ink { background: var(--ink); color: #fff; }
+.button-ink:hover { background: var(--violet-deep); }
+.button-violet { background: #6a2fbd; color: #fff; }
+.button-violet:hover { background: #4d237e; }
+.text-link { font-size: 15px; font-weight: 700; padding: 6px 0; border-bottom: 2px solid currentColor; }
+.product-colours .text-link { font-size: 14px; }
+
+/* --- Header: a floating bar ----------------------------------------------- */
+.announcement { font: 600 13px var(--app-font-sans); letter-spacing: 0; height: 38px; }
+.announcement-dot { display: none; }
+.site-header, .site-header-scrolled { height: 84px; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; transition: transform .5s var(--ease); }
+.site-header.is-away { transform: translateY(-110%); }
+.site-header:focus-within { transform: none; }
+.header-inner { pointer-events: auto; position: relative; top: 12px; height: 64px; width: min(1320px, 100% - 32px); padding: 0 8px 0 26px; border-radius: 99px; background: #ffffffd9; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: box-shadow .4s; }
+.site-header-scrolled .header-inner { box-shadow: 0 12px 34px -14px #0a55604d; }
+.header-cta { padding: 15px 22px; }
+.main-nav { gap: 30px; margin-right: 30px; }
+.main-nav > a, .nav-item > a { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.main-nav a:hover { color: var(--violet); }
+.menu-toggle { width: 48px; height: 48px; place-items: center; border-radius: 50%; }
+@media (min-width: 1041px) {
+  .nav-ribbon { border: 0; border-radius: 22px; padding: 18px 22px 16px; background: #fff; box-shadow: 0 24px 50px -18px #0a556059; translate: 0 -8px; transition: opacity .25s, visibility .25s, translate .35s var(--ease); }
+  .nav-item:hover .nav-ribbon, .nav-item:focus-within .nav-ribbon { translate: 0 0; }
+}
+.nav-ribbon-list a { font-size: 15px; font-weight: 600; padding: 6px 0; }
+.nav-ribbon-all { font-size: 14px; font-weight: 700; }
+@media (max-width: 1040px) {
+  .header-cta, .main-nav { display: none; }
+  .menu-toggle { display: grid; }
+  .main-nav-open { display: flex; flex-direction: column; align-self: auto; align-items: stretch; gap: 4px; position: absolute; top: calc(100% + 8px); left: 0; right: 0; margin: 0; padding: 20px 26px 26px; border-radius: 28px; background: #fff; max-height: calc(100dvh - 110px); overflow: auto; box-shadow: 0 30px 60px -20px #0a556066; animation: fx-drop .45s var(--ease); }
+  .main-nav-open > a, .nav-item > a { font-size: 21px; letter-spacing: -.03em; padding: 9px 0; }
+  .nav-item { flex-direction: column; align-items: stretch; }
+  .nav-ribbon, .nav-item-end .nav-ribbon { visibility: visible; opacity: 1; background: none; border: 0; box-shadow: none; position: static; width: auto; max-width: none; padding: 0 0 8px; }
+  .nav-ribbon-list { margin: 0; gap: 0; }
+  .nav-ribbon-list a { padding: 8px 0; font-weight: 500; color: var(--soft); }
+  .nav-ribbon-all { display: none; }
+}
+@media (min-width: 1041px) { .nav-mobile-cta { display: none !important; } }
+@keyframes fx-drop { from { opacity: 0; transform: translateY(-14px); } }
+
+/* --- Rise on arrival ------------------------------------------------------- */
+.js [data-rise] { transition: opacity .8s, translate 1s var(--ease); }
+.js [data-rise]:not(.is-in) { opacity: 0; translate: 0 56px; }
+
+/* --- Footer ----------------------------------------------------------------- */
+.footer-tagline { font-size: 20px; }
+.footer-nav a { font-size: 15px; padding: 4px 0; }
+.footer-bottom { font: 500 13px/1.5 var(--app-font-sans); gap: 28px; padding: 20px 0; color: #b5cbce; }
+.site-footer { background: var(--violet-deep); }
+
+/* --- Subpages: range, product, Singapore ------------------------------------ */
+.section-shell { width: min(1320px, 100% - 64px); }
+.contact-kicker { display: none; }
+.contact-section { grid-template-columns: 7fr 4fr; }
+.product-card, .feature-card, .review, .sg-store, .sg-note, .product-figure, .related-media, .hero-art { border-radius: var(--r); overflow: hidden; }
+.sg-note, .review { border-radius: 24px; }
+.hero-art { background: none; }
+.hero-mini-card { border-radius: 20px; width: auto; background: #fff; }
+.hero-mini-card strong { font-size: 18px; }
+.hero-sticker { display: none; }
+.hero-title { font-size: clamp(50px, 6.2vw, 92px); }
+.hero-rule { display: none !important; }
+.sg-store h3 { font-weight: 700; letter-spacing: -.045em; line-height: 1; }
+/* The Singapore page carries its own <style>, hence the extra class here. */
+.clair-site .sg-store h3 em { font: inherit; letter-spacing: inherit; }
+.clair-site .sg-store { margin-inline: 0; }
+.clair-site .sg-note h4 { font-size: 17px; }
+.clair-site .sg-note p { font-size: 15px; color: var(--soft); }
+.clair-site .sg-note .point-number { display: none; }
+.page-head { padding: 64px 0 48px; }
+.page-head h1 { font-size: clamp(50px, 8.4vw, 132px); letter-spacing: -.06em; line-height: .95; }
+.category-row { border: 0; gap: 6px; scrollbar-width: none; margin-bottom: 28px; position: sticky; top: 0; z-index: 5; padding-block: 12px; background: var(--paper); transition: top .5s var(--ease); }
+.site-header:not(.is-away) ~ main .category-row { top: 84px; }
+.product-grid { scroll-margin-top: 90px; }
+.category-row::-webkit-scrollbar { display: none; }
+.category-row button, .category-row button + button { flex: none; border: 0; border-radius: 99px; padding: 14px 20px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; transition: background-color .3s, color .3s; }
+.category-row button:hover { background: var(--coral); }
+.category-row button::after { display: none; }
+.category-row button.category-active { background: var(--ink); color: #fff; }
+.product-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.product-card { background: #fff; transition: box-shadow .5s, transform .6s var(--ease); }
+.product-card:hover { transform: none; box-shadow: 0 26px 50px -26px #0a556066; }
+.product-card .official-product-image { transition: transform .8s var(--ease), opacity .4s; }
+.product-card:hover .official-product-image { transform: translateY(-6px) rotate(-3deg) scale(1.05); }
+.product-card-info { border-top: 0; padding: 20px 22px 24px; gap: 14px; align-items: start; }
+.product-card-info h3 { font-size: 18px; letter-spacing: -.03em; line-height: 1.2; margin-bottom: 6px; }
+.product-card-info h3 a { text-decoration: none; }
+.product-card-info p { font-size: 14px; line-height: 1.45; color: var(--soft); max-width: none; }
+.product-card-top { padding: 18px 22px 14px; }
+.round-arrow { flex: none; width: 44px; height: 44px; }
+.product-page { gap: clamp(32px, 5vw, 84px); grid-template-columns: 1fr 1fr; }
+.product-figure { min-height: min(74vh, 680px); }
+.product-figure .official-product-image { max-height: min(60vh, 560px); }
+@media (min-width: 901px) { .product-detail { padding-top: 5vh; } }
+.product-detail h1 { font-size: clamp(42px, 5vw, 76px); letter-spacing: -.055em; line-height: 1; }
+.product-specs li { font-size: 16px; font-weight: 600; color: var(--ink); padding: 14px 0; }
+.product-more li { border-radius: 18px; }
+.related-name { font-size: 17px; letter-spacing: -.02em; }
+.related-media { height: 260px; }
+.related-media img { max-height: 210px; transition: transform .7s var(--ease); }
+.related-card:hover { transform: none; }
+.related-card:hover .related-media img { transform: translateY(-6px) scale(1.05); }
+.review { background: #fff; border: 0; }
+.review-name, .review-title { font-size: 16px; }
+.enquiry-modal { color: var(--ink); border-radius: var(--r); font-family: var(--app-font-sans); }
+.enquiry-form label { font: 600 14px var(--app-font-sans); text-transform: none; letter-spacing: 0; }
+.enquiry-form input, .enquiry-form select, .enquiry-form textarea { font: 500 16px var(--app-font-sans); }
+.modal-close { width: 44px; height: 44px; }
+.zoom-figure img { border-radius: var(--r); }
+.zoom-figure figcaption { font: 600 15px var(--app-font-sans); text-transform: none; letter-spacing: 0; }
+.zoom-thumb { border-radius: 14px; overflow: hidden; }
+/* Cards glide to their new places when the filter changes. */
+::view-transition-group(.card) { animation-duration: .55s; }
+
+/* --- Smaller screens --------------------------------------------------------- */
+@media (max-width: 900px) {
+  .product-page { grid-template-columns: minmax(0, 1fr); }
+  .product-figure { min-height: 380px; }
+}
+@media (max-width: 1100px) {
+}
+@media (max-width: 760px) {
+  :root { --r: 26px; }
+  html { scroll-padding-top: 88px; }
+  .header-inner { width: calc(100% - 20px); height: 58px; top: 10px; padding-left: 20px; }
+  .site-header, .site-header-scrolled { height: 76px; }
+  .announcement { font-size: 12px; }
+  .contact-section { display: block; }
+  .footer-bottom { font-size: 13px; }
+  .footer-nav { gap: 48px; }
+  .category-row { margin-inline: -20px; padding-inline: 20px; }
+  .sg-store { margin: 0; }
+  .hero-art { width: 100%; margin-left: 0; }
+}
+@media (max-width: 600px) {
+  .product-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .product-card-info { padding: 4px 16px 18px; align-items: center; }
+  .product-card-info h3 { font-size: 17px; }
+  .product-card-info p { font-size: 14px; }
+  .product-card-top { padding: 16px 16px 0; }
+  .related-media { height: 130px; }
+  .related-media img { max-height: 104px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-rise]:not(.is-in) { opacity: 1; translate: none; }
+}
+
+/* ###########################################################################
+   v56 - bathroom-sink world (Dec 2026)
+   Tiled water, lather, grape. One family, Archivo, set very wide and heavy for
+   the shouting and normal width for everything else.
+   ######################################################################## */
+@font-face { font-family: "Archivo"; src: url("fonts/archivo-latin.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Archivo"; src: url("fonts/archivo-latin-ext.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF; }
+:root {
+  --app-font-sans: "Archivo", system-ui, sans-serif;
+  --ink: #220a4d; --violet: #5b21c9; --violet-deep: #220a4d; --coral: #ffb1c6; --paper: #d8f5f2; --soft: #4d3d70;
+}
+.clair-site { background: var(--paper); color: var(--ink); }
+.shout, .hero-title, .page-head h1, .product-detail h1, .clair-site .featured-head h2, .clair-site .contact-main h2, .sg-buy h2, .sg-store h3, .enquiry-modal h2 {
+  font-stretch: 125%; font-weight: 850; letter-spacing: -.035em; line-height: .95; text-wrap: balance; }
+.shout { margin: 0; }
+.button, .header-cta { font-weight: 700; background: var(--ink); color: #fff; }
+.button:hover, .header-cta:hover { background: var(--violet); }
+.button-violet { background: #6a2fd6; }
+.button-light { background: #fff; color: var(--ink); }
+.button-light:hover { background: var(--coral); color: var(--ink); }
+.button-outline-light { background: none; }
+.announcement { background: var(--ink); color: #fff; }
+.announcement a { color: var(--coral); }
+.header-inner { background: #fffffff5; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.site-footer { background: var(--ink); position: relative; z-index: 1; }
+
+/* Water. The still is the base; script.js lays a live canvas over it. */
+[data-water] { position: relative; isolation: isolate; background: #45c7ca url("art/water-aqua.webp") center / cover; }
+[data-water="grape"] { background: #5a22b8 url("art/water-grape.webp") center / cover; }
+[data-water] > canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+
+/* Lather: leads each section over the one before it. */
+.lather { position: absolute; z-index: 4; left: 0; right: 0; top: 0; height: clamp(130px, 19vw, 300px); transform: translateY(-52%); background: url("art/lather.webp") calc(var(--slide, 0) * 1px) 0 / auto 100% repeat-x; pointer-events: none; }
+
+/* Scenes: a screen that waits a beat, then the next pulled up over it. */
+.scene { position: relative; }
+.screen { position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
+.js .scene { height: 235svh; margin-bottom: -100svh; pointer-events: none; }
+.js .scene > .screen { position: sticky; top: 0; pointer-events: auto; }
+
+/* The sink */
+.home .site-header { margin-bottom: -84px; }
+.sink .shout { position: absolute; z-index: 1; left: 4vw; top: clamp(110px, 15svh, 170px); font-size: min(17.5vw, 35svh); line-height: .8; }
+.js .sink .shout { animation: plop 1s var(--ease) backwards; }
+@keyframes plop { from { opacity: 0; transform: translateY(50px) scale(.94); } }
+.sink-text { position: absolute; z-index: 3; left: 4.6vw; bottom: calc(62px + 5vw); max-width: 330px; }
+.sink-text p { margin: 0 0 20px; font-size: 18px; line-height: 1.45; font-weight: 600; }
+.floats { position: absolute; inset: 0; z-index: 2; }
+.floats img { position: absolute; width: auto; height: var(--h); translate: var(--dx, 0) var(--dy, 0); rotate: var(--r); filter: drop-shadow(-26px 40px 14px #0a4a6e66); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-drag: none; animation: bob 6s ease-in-out infinite alternate; }
+.floats img.held { cursor: grabbing; z-index: 5; }
+.f1 { --h: 58svh; --r: 10deg; left: 68.5%; top: 33%; }
+.f2 { --h: 46svh; --r: -24deg; left: 57.5%; top: 50%; animation-duration: 7.4s !important; }
+.f3 { --h: 74svh; --r: 22deg; left: 84%; top: 17%; animation-duration: 5.2s !important; }
+.f4 { --h: 40svh; --r: 64deg; left: 73%; top: 1%; animation-duration: 8s !important; }
+.f5 { --h: 26svh; --r: -13deg; left: 33%; top: 66%; animation-duration: 6.6s !important; }
+@keyframes bob { from { transform: translate(-6px, -9px) rotate(-2.5deg); } to { transform: translate(8px, 10px) rotate(3deg); } }
+
+/* Full-screen photographs */
+.photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* The picture sits to the right and melts into its own background, which leaves
+   a clear side for the words. */
+@media (min-width: 761px) {
+  .photo > img { left: auto; right: 0; width: 84%; }
+  .photo-serum { background: linear-gradient(90deg, #e9ebf0, #f4f4f6 60%); }
+  .photo-serum > img { -webkit-mask: linear-gradient(90deg, #0000 2%, #000 26%); mask: linear-gradient(90deg, #0000 2%, #000 26%); }
+  .photo-sonic { background: #9db7a3; }
+  .photo-sonic > img { -webkit-mask: linear-gradient(90deg, #0000 26%, #000 46%); mask: linear-gradient(90deg, #0000 26%, #000 46%); }
+}
+.photo-serum > img { object-position: 62% 22%; }
+.photo-sonic > img { object-position: 60% 28%; }
+.photo-text { position: absolute; z-index: 1; left: 4.6vw; bottom: 20svh; width: 40vw; }
+.photo-text .shout { font-size: clamp(44px, 6vw, 112px); }
+.photo-text p { margin: 22px 0 26px; font-size: 20px; line-height: 1.4; font-weight: 600; max-width: 21em; text-wrap: pretty; }
+.photo-sonic .photo-text { bottom: auto; top: 26svh; }
+
+/* Polaroids on the bathroom wall */
+.wall, .shelf, .pack, .ask { position: relative; z-index: 1; }
+.wall { padding: clamp(150px, 19vw, 290px) 0 clamp(170px, 20vw, 300px); text-align: center;
+  background: linear-gradient(#ffffff59 0 3px, #0000 3px) 0 0 / 100% 118px, linear-gradient(90deg, #ffffff59 0 3px, #0000 3px) 0 0 / 118px 100%, linear-gradient(135deg, #ffffff3d, #0000 45%) 0 0 / 118px 118px, #b99cff; }
+.wall .shout { font-size: clamp(44px, 9vw, 156px); padding: 0 16px; }
+.polaroids { display: flex; justify-content: center; margin: clamp(40px, 5vw, 80px) auto 0; padding: 0 3vw; }
+.polaroids li { flex: 0 1 300px; min-width: 0; margin: 0 -1.1vw; padding: 12px 12px 0; background: #fff; box-shadow: 0 22px 34px -14px #220a4d80; transform: rotate(var(--t)); transition: transform .6s var(--ease); translate: var(--dx, 0) var(--dy, 0); cursor: grab; touch-action: pan-y; user-select: none; position: relative; }
+.polaroids li::before { content: ""; position: absolute; z-index: 1; top: -15px; left: 50%; width: 92px; height: 30px; margin-left: -46px; background: #ffe06bd9; rotate: -3deg; }
+.polaroids li:nth-child(1) { --t: -7deg; } .polaroids li:nth-child(2) { --t: 4deg; margin-top: 46px; } .polaroids li:nth-child(3) { --t: -3deg; margin-top: -14px; } .polaroids li:nth-child(4) { --t: 6deg; margin-top: 54px; } .polaroids li:nth-child(5) { --t: -4deg; margin-top: 8px; }
+.polaroids li:hover, .polaroids li.held { transform: rotate(0) scale(1.06); z-index: 3; }
+.polaroids li.held { cursor: grabbing; z-index: 5; }
+.polaroids img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 55% 30%; -webkit-user-drag: none; pointer-events: none; }
+.pic-pack img { object-fit: contain; background: var(--c); padding: 18px; }
+.polaroids span { display: block; padding: 14px 2px 18px; font-size: 16px; font-weight: 600; font-stretch: 100%; line-height: 1.2; }
+
+/* The shelf */
+.shelf { background: #f5fbff; padding: clamp(140px, 17vw, 260px) 4vw clamp(150px, 18vw, 270px); }
+.shelf .shout { font-size: clamp(42px, 8vw, 136px); }
+.shelf ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(40px, 4.4vw, 72px) clamp(16px, 2.4vw, 40px); margin-top: clamp(44px, 6vw, 96px); }
+.shelf a { display: flex; flex-direction: column; height: 100%; color: var(--ink); text-decoration: none; }
+.shelf img { height: clamp(190px, 23vw, 350px); width: 100%; object-fit: contain; margin-bottom: 22px; transition: transform .6s var(--ease); }
+.shelf a:hover img { transform: translateY(-12px) rotate(-6deg) scale(1.06); }
+.shelf li:nth-child(even) a:hover img { transform: translateY(-12px) rotate(6deg) scale(1.06); }
+.shelf strong { font-stretch: 125%; font-weight: 850; font-size: clamp(19px, 1.9vw, 30px); letter-spacing: -.03em; line-height: 1.1; }
+.shelf a > span { margin-top: 5px; font-size: 16px; color: var(--soft); }
+.shelf-all a { background: var(--coral); border-radius: 28px; padding: 28px; justify-content: space-between; transition: background-color .3s; }
+.shelf-all a:hover { background: #ffe06b; }
+.shelf-all strong { font-size: clamp(28px, 3.4vw, 54px); line-height: .95; }
+.shelf-all svg { align-self: end; transition: transform .5s var(--ease); }
+.shelf-all a:hover svg { transform: translate(6px, -6px); }
+
+/* The pouch */
+.pack { background: #ff9dba; }
+.pack-pin { min-height: 100svh; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 90px 4.6vw 70px; }
+.js .pack { height: 230svh; }
+.js .pack-pin { position: sticky; top: 0; height: 100svh; min-height: 0; }
+.pack .shout { font-size: clamp(54px, 9.4vw, 168px); }
+.pack-text p { margin: 24px 0 0; font-size: 20px; line-height: 1.4; font-weight: 600; max-width: 20em; }
+.pouch { --H: min(66svh, 46vw); position: relative; height: var(--H); width: calc(var(--H) * 1.12); margin: 8svh auto 0; }
+.pouch-back { position: absolute; inset: 0; border-radius: 8% 8% 12% 12%; background: #7a3fe0; box-shadow: 0 40px 50px -26px #5e0f3d99; }
+.pouch-back::before { content: ""; position: absolute; left: -2%; right: -2%; top: -3%; height: 8%; border-radius: 99px; background: repeating-linear-gradient(90deg, #ffe06b 0 5px, #d9ac22 5px 9px); }
+.pouch > img { position: absolute; left: var(--x); bottom: 5%; height: var(--h); width: auto; --q: clamp(0, (var(--p, 1) * 3.6 - var(--i)) / 1.2, 1); transform: translateY(calc((1 - var(--q)) * -135svh)) rotate(calc(var(--r) + (1 - var(--q)) * 70deg)); }
+.pouch-front { position: absolute; inset: 38% 0 0; border-radius: 3% 3% 14% 14% / 5% 5% 20% 20%; display: grid; place-items: center; background: linear-gradient(115deg, #ffffff2e 0 18%, #0000 18% 24%, #ffffff24 24% 29%, #0000 29%), #6a2fd6e0; }
+.pouch-front img { width: 52%; height: auto; }
+
+/* Ask */
+.ask { color: #fff; }
+.ask-inner { padding: clamp(180px, 22vw, 340px) 4.6vw clamp(60px, 7vw, 110px); }
+.ask .shout { font-size: clamp(48px, 9.4vw, 168px); max-width: 7em; }
+.ask-inner > p { font-size: 20px; line-height: 1.45; font-weight: 600; max-width: 27em; margin: 26px 0 28px; }
+.ask-inner > .ask-side { display: flex; flex-wrap: wrap; gap: 10px 40px; max-width: none; margin: clamp(60px, 8vw, 120px) 0 0; font-size: 16px; }
+.ask-side a { text-underline-offset: 4px; }
+
+/* The button that follows you, as on any good shop */
+.dock { position: fixed; z-index: 15; left: 50%; bottom: 22px; translate: -50% 0; padding: 18px 34px; box-shadow: 0 14px 30px -12px #220a4d; transition: translate .5s var(--ease), background-color .3s; }
+.dock[hidden] { display: inline-flex; translate: -50% 200%; visibility: hidden; }
+.dock:not([hidden]) { transition: translate .5s var(--ease), background-color .3s; }
+
+/* --- Inner pages ------------------------------------------------------------ */
+.band { padding-top: 84px; margin-top: -84px; }
+.band .page-head, .band .hero { position: relative; }
+.band-foot { position: relative; z-index: 1; }
+.page-head { padding: 34px 0 24px; }
+.band .page-head { padding: clamp(50px, 8vw, 110px) 0 clamp(120px, 15vw, 220px); }
+.page-head h1 { font-size: clamp(50px, 10.4vw, 176px); line-height: .84; }
+.page-head > p { color: var(--ink); font-weight: 600; font-size: 19px; }
+.range-section { background: none; padding-top: clamp(60px, 9vw, 130px); }
+.crumb a, .crumb { color: var(--ink); }
+.category-row button.category-active { background: var(--ink); }
+.product-card-info h3, .related-name, .feature-body h3, .sg-packs b { font-stretch: 112%; font-weight: 800; }
+.product-card-info p { font-size: 15px; }
+.visual-ink { background: #8bdcee !important; } .visual-mint { background: #92ebcb !important; }
+.visual-violet { background: #b596ff !important; } .visual-violet-soft { background: #d6c4ff !important; }
+.visual-lilac { background: #a9efc4 !important; } .visual-sky { background: #a5dcff !important; }
+.visual-rose { background: #ffb1c6 !important; } .visual-lemon { background: #ffe06b !important; } .visual-coral { background: #ffae91 !important; }
+.product-detail h1 { font-size: clamp(38px, 4.7vw, 76px); line-height: .98; }
+.hero-title { font-size: clamp(46px, 6.6vw, 108px); }
+.band .hero { min-height: 0; padding-bottom: clamp(110px, 14vw, 200px); }
+.band .hero-text { color: var(--ink); font-weight: 600; font-size: 18px; }
+.band .eyebrow { color: var(--ink); }
+.clair-site .featured-head h2, .clair-site .contact-main h2 { font-size: clamp(42px, 6.8vw, 112px); }
+.sg-buy h2 { font-size: clamp(34px, 3.9vw, 62px); }
+.clair-site .sg-store { background: var(--ink); }
+.clair-site .sg-store h3 { font-size: clamp(34px, 3.5vw, 56px); }
+
+/* Upright screens: words on top, packs in the middle. */
+@media (max-aspect-ratio: 1/1) { .f1 { --h: 32svh; left: 38%; top: 39%; } .f2 { --h: 28svh; left: 11%; top: 39%; } .f3 { --h: 42svh; left: 75%; top: 31%; --r: 17deg; } .f4 { --h: 23svh; left: 60%; top: 25%; --r: 74deg; } .f5 { --h: 14svh; left: 68%; top: 80%; } }
+@media (max-width: 760px) {
+  .home .site-header { margin-bottom: -76px; }
+  .band { margin-top: -76px; padding-top: 76px; }
+  .sink .shout { font-size: 25.5vw; top: 104px; }
+  .sink-text { left: 20px; right: 20px; bottom: 112px; max-width: none; }
+  .sink-text p { font-size: 17px; margin-bottom: 14px; max-width: 17em; }
+  .floats img { filter: drop-shadow(-14px 22px 9px #0a4a6e66); }
+  .photo > img { height: 56%; }
+  .photo-serum { background: #b596ff; } .photo-sonic { background: #a9d8c0; }
+  .photo-serum > img { object-position: 68% 20%; } .photo-sonic > img { object-position: 62% 20%; }
+  .photo-text, .photo-sonic .photo-text { left: 20px; right: 20px; width: auto; top: auto; bottom: 64px; }
+  .photo-text .shout { font-size: 15vw; }
+  .photo-text p { font-size: 17px; margin: 12px 0 16px; }
+  .wall { background-size: 100% 78px, 78px 100%, 78px 78px, auto; }
+  .polaroids { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 24px 12vw 40px; scrollbar-width: none; }
+  .polaroids::-webkit-scrollbar { display: none; }
+  .polaroids li { flex: 0 0 68vw; margin: 0 5px !important; scroll-snap-align: center; touch-action: auto; }
+  .shelf { padding-inline: 20px; }
+  .shelf ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 16px; }
+  .shelf img { height: 180px; margin-bottom: 14px; }
+  .shelf a > span { font-size: 15px; }
+  .shelf-all a { padding: 20px; border-radius: 22px; }
+  .pack-pin { grid-template-columns: minmax(0, 1fr); align-content: space-between; padding: 110px 20px 90px; }
+  .pack .shout { font-size: 16.5vw; }
+  .pack-text p { font-size: 17px; margin-top: 14px; }
+  .pouch { --H: min(46svh, 76vw); margin-top: 0; }
+  .ask .shout { font-size: 15.5vw; }
+  .ask-inner > p { font-size: 17px; }
+  .dock { bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .scene { height: auto; margin-bottom: 0; } .js .scene > .screen { position: relative; }
+  .js .pack { height: auto; }
+  .floats img, .js .sink .shout { animation: none; }
+}
